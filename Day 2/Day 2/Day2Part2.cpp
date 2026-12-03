@@ -1,63 +1,53 @@
 #include <iostream>
 #include <cstring>
+#include <fstream>
+#include <vector>
 
-// This solution sadly needs an upper limit to the size of the input. (Not really a problem but I don't like it)
-constexpr size_t INPUT_SIZE = 2048;
-
-struct pair {
-public:
-    int index;
-    int count;
-
-    pair(int _index, int _count) : index(_index), count(_count) {}
-    pair() : index(0), count(0) {}
-};
+std::vector<char>* getInput() {
+    std::ifstream file("input.txt");
+    std::vector<char>* input = new std::vector<char>();
+    char c;
+    while (file >> c) input->push_back(c);
+    return input;
+}
 
 int toNumber(char in) {
     switch (in) {
     case 'r':
-        return 0;
-    case 'o':
-        return 1;
-    case 'y':
-        return 2;
-    case 'g':
-        return 3;
-    case 'b':
-        return 4;
-    default:
         return 5;
+    case 'o':
+        return 0;
+    case 'y':
+        return 1;
+    case 'g':
+        return 2;
+    case 'b':
+        return 3;
+    default:
+        return 4;
     }
 }
 
-char* getInput() {
-    char* input = new char[INPUT_SIZE];
-    std::cin.getline(input, INPUT_SIZE);
-    return input;
-}
-
-void getPairs(char* input, pair* pairs) {
-    size_t size = strlen(input);
-    for (size_t i = 0; i < size; i++) {
-        pairs[toNumber(input[i])].count++;
+void getPairs(std::vector<char>* input, std::pair<int, int>* pairs) {
+    for (size_t i = 0; i < input->size(); i++) {
+        pairs[toNumber(input->at(i))].second++;
     }
 }
 
-int getDistance(pair* pairs) {
+int getDistance(std::pair<int, int>* pairs) {
     int dist = 0;
-    int cur = 0;
-    while (pairs[1].count != 0) {
-        if (pairs[cur].count != 0) {
-            pairs[cur].count--;
+    int cur = 5;
+    while (pairs[0].second != 0) {
+        if (pairs[cur].second != 0) {
+            pairs[cur].second--;
             dist += 6;
         }
         else {
-            for (size_t i = 5; i > 0; i--) {
-                if (pairs[i].count != 0) {
-                    if (cur > i) dist += 6 - (cur - i);
-                    else         dist += i - cur;
+            for (size_t i = cur-1; i >= 0; i--) {
+                if (pairs[i].second != 0) {
+                    dist += 6 - (cur - i);
                     cur = i;
-                    pairs[cur].count--;
+                    pairs[cur].second--;
                     break;
                 }
             }
@@ -66,10 +56,10 @@ int getDistance(pair* pairs) {
     return dist;
 }
 
-pair* getInitPairArray() {
-    pair* pairs = new pair[6];
+std::pair<int, int>* getInitPairArray() {
+    std::pair<int, int>* pairs = new std::pair<int, int>[6];
     for (size_t i = 0; i < 6; i++) {
-        pairs[i] = pair(i, 0);
+        pairs[i] = std::pair<int, int>(i, 0);
     }
     return pairs;
 }
@@ -77,10 +67,9 @@ pair* getInitPairArray() {
 
 int main()
 {
-    std::cout << "Input less than " << INPUT_SIZE << " symbols (can be edited): ";
-    char* input = getInput();
+    std::vector<char>* input = getInput();
 
-    pair* pairs = getInitPairArray();
+    std::pair<int, int>* pairs = getInitPairArray();
     getPairs(input, pairs);
 
     std::cout << "Distance: " << getDistance(pairs);

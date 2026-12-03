@@ -1,12 +1,13 @@
 #include <iostream>
+#include <fstream>
 #include <cstring>
+#include <vector>
 
-// This solution sadly needs an upper limit to the size of the input. (Not really a problem but I don't like it)
-constexpr size_t INPUT_SIZE = 2048;
-
-char* getInput() {   
-    char* input = new char[INPUT_SIZE];
-    std::cin.getline(input, INPUT_SIZE);
+std::vector<char>* getInput() {
+    std::ifstream file("input.txt");
+    std::vector<char>* input = new std::vector<char>();
+    char c;
+    while (file >> c) input->push_back(c);
     return input;
 }
 
@@ -27,14 +28,14 @@ int toNumber(char in) {
     }
 }
 
-int getDistance(char* input) {
-    size_t size = strlen(input);
-    int cur = 0, dist = 0;
-    for (size_t i = 0; i < size; i++) {
-        int num = toNumber(input[i]);
-        int result = num - cur;
-        if (result == 0) result = 6;
-        else if (result < 0) result += 6;
+int getDistance(std::vector<char>* input) {
+    int cur = 0, 
+        dist = 0;
+    for (size_t i = 0; i < input->size(); i++) {
+        int num = toNumber(input->at(i)), 
+            result = num - cur;
+        if      (result == 0) result  = 6;
+        else if (result  < 0) result += 6;
 
         dist += result;
         cur = num;
@@ -45,8 +46,7 @@ int getDistance(char* input) {
 
 int main()
 {
-    std::cout << "Input less than " << INPUT_SIZE << " symbols (can be edited): ";
-    char* input = getInput();
+    std::vector<char>* input = getInput();
     std::cout << "Distance: " << getDistance(input);
 
     return 0;
