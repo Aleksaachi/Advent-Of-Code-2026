@@ -79,11 +79,8 @@ int main()
     std::vector<idPair>* pairs = getPairs(ids);
 
     sortFirst3(pairs, sortDescending);
-    std::cout << "H Result: " << getResult(pairs);
+    std::cout << "H Result: " << getResult(pairs) << std::endl;
 
     sortFirst3(pairs, sortAscending);
-    std::cout << "L Result: " << getResult(pairs);
+    std::cout << "L Result: " << getResult(pairs) << std::endl;
 }
-
-
-
