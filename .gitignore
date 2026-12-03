@@ -30,3 +30,23 @@
 *.exe
 *.out
 *.app
+*.vsidx
+*.db
+*.db
+*.db-shm
+*.db-shm
+*.db-wal
+*.opendb
+*.json
+*.ipch
+*.sln
+*.vcxproj
+*.filters
+*.log
+*.tlog
+*.user
+*.recipe
+*.ilk
+*.idb
+*.pdb
+Day 1/.vs/Day 1/v17/.suo
